@@ -1,0 +1,6 @@
+{
+  "name": "The Grand Archive",
+  "description": "A luxurious digital biography library preserving the lives of extraordinary people who shaped history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

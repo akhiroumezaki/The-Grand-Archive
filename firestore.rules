@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Biography rules
+    match /biographies/{biographyId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == 'akhiroumezaki@gmail.com';
+    }
+
+    // Bookmarks rules
+    match /users/{userId}/bookmarks/{bookmarkId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

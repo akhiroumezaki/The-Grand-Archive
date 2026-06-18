@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "Biography": {
+      "title": "Biography",
+      "description": "A comprehensive biography of a historically significant figure.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "description": "The full name of the person." },
+        "biographyTitle": { "type": "string", "description": "A descriptive title of the biography." },
+        "portraitImage": { "type": "string", "description": "URL or base64 encoded image of the person." },
+        "dateOfBirth": { "type": "string", "description": "Date of birth." },
+        "placeOfBirth": { "type": "string", "description": "Place of birth." },
+        "nationality": { "type": "string", "description": "Nationality." },
+        "occupation": { "type": "string", "description": "Occupation/profession." },
+        "knownFor": { "type": "string", "description": "What they are most known for." },
+        "yearsActive": { "type": "string", "description": "Years active (e.g. 1900 - 1955)." },
+        "introduction": { "type": "string", "description": "Detailed overview of their importance." },
+        "earlyLife": { "type": "string", "description": "Childhood and family background." },
+        "education": { "type": "string", "description": "Academic achievements and schools/colleges." },
+        "earlyCareer": { "type": "string", "description": "First job and early career successes/failures." },
+        "career": { "type": "string", "description": "Main accomplishments, progression, and milestones." },
+        "personalLife": { "type": "string", "description": "Marriage, family, hobbies, and public values." },
+        "challenges": { "type": "string", "description": "Failures, health issues, controversies, and obstacles." },
+        "awards": { "type": "string", "description": "Honors, awards, and medals." },
+        "legacy": { "type": "string", "description": "Influence on future generations and societies." },
+        "deathDate": { "type": "string", "description": "Date of death if applicable." },
+        "deathPlace": { "type": "string", "description": "Place of death if applicable." },
+        "deathCause": { "type": "string", "description": "Cause of death if applicable." },
+        "interestingFacts": { "type": "string", "description": "Lesser known interesting facts or quotes." },
+        "timeline": { "type": "string", "description": "Timeline of key historical events." },
+        "references": { "type": "string", "description": "References to books, official websites, etc." },
+        "category": { "type": "string", "description": "The primary category (e.g. Scientists, Entrepreneurs)." },
+        "tags": { "type": "string", "description": "Comma-separated list of search/filter tags." },
+        "dateAdded": { "type": "string", "description": "The date when this entry was created." },
+        "lastUpdated": { "type": "string", "description": "The date when this entry was last revised." }
+      },
+      "required": ["fullName", "biographyTitle", "category"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "A user bookmark referencing a biography.",
+      "type": "object",
+      "properties": {
+        "biographyId": { "type": "string", "description": "ID of the bookmarked biography." },
+        "fullName": { "type": "string", "description": "Name of the biography subject." },
+        "portraitImage": { "type": "string", "description": "Thumbnail of the subject." },
+        "occupation": { "type": "string", "description": "Occupation." },
+        "nationality": { "type": "string", "description": "Nationality." },
+        "createdAt": { "type": "string", "description": "When it was bookmarked." }
+      },
+      "required": ["biographyId", "fullName"]
+    }
+  },
+  "firestore": {
+    "/biographies/{biographyId}": {
+      "schema": "Biography",
+      "description": "Collection of biographies."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": "Bookmark",
+      "description": "User specific biography bookmarks."
+    }
+  }
+}
