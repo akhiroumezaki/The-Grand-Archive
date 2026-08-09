@@ -1,14 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Biography rules
-    match /biographies/{biographyId} {
+    // Public reading and uploading for Hadees collection
+    match /hadees/{hadeesId} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.token.email == 'akhiroumezaki@gmail.com';
+      allow create: if true;
+      allow update, delete: if request.auth != null;
     }
 
-    // Bookmarks rules
-    match /users/{userId}/bookmarks/{bookmarkId} {
+    // User-specific favorites subcollection
+    match /users/{userId}/favorites/{favoriteId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
   }

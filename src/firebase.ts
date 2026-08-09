@@ -3,19 +3,20 @@ import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBi7Y-0iCEuLEj3IAmptwssw1PcgNzPHQg",
-  authDomain: "gen-lang-client-0095856485.firebaseapp.com",
-  projectId: "gen-lang-client-0095856485",
-  storageBucket: "gen-lang-client-0095856485.firebasestorage.app",
-  messagingSenderId: "825817693304",
-  appId: "1:825817693304:web:513f20785e81c4875b418d"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyBi7Y-0iCEuLEj3IAmptwssw1PcgNzPHQg",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "gen-lang-client-0095856485.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "gen-lang-client-0095856485",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "gen-lang-client-0095856485.firebasestorage.app",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "825817693304",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:825817693304:web:513f20785e81c4875b418d"
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize Firestore with the custom database ID provided in the applet config
-export const db = getFirestore(app, "ai-studio-d455c542-17ed-47b7-9dc5-4e76cc362c21");
+// Initialize Firestore with the custom database ID provided in the applet config, allowing override via env variables
+const firestoreDbId = import.meta.env.VITE_FIREBASE_DATABASE_ID || "ai-studio-d455c542-17ed-47b7-9dc5-4e76cc362c21";
+export const db = getFirestore(app, firestoreDbId);
 
 // Initialize Auth
 export const auth = getAuth(app);

@@ -1,64 +1,49 @@
 {
   "entities": {
-    "Biography": {
-      "title": "Biography",
-      "description": "A comprehensive biography of a historically significant figure.",
+    "Hadees": {
+      "title": "Hadees",
+      "description": "An authentic Islamic Hadith entry containing Arabic text, English translation, Urdu translation, narrator, and book details.",
       "type": "object",
       "properties": {
-        "fullName": { "type": "string", "description": "The full name of the person." },
-        "biographyTitle": { "type": "string", "description": "A descriptive title of the biography." },
-        "portraitImage": { "type": "string", "description": "URL or base64 encoded image of the person." },
-        "dateOfBirth": { "type": "string", "description": "Date of birth." },
-        "placeOfBirth": { "type": "string", "description": "Place of birth." },
-        "nationality": { "type": "string", "description": "Nationality." },
-        "occupation": { "type": "string", "description": "Occupation/profession." },
-        "knownFor": { "type": "string", "description": "What they are most known for." },
-        "yearsActive": { "type": "string", "description": "Years active (e.g. 1900 - 1955)." },
-        "introduction": { "type": "string", "description": "Detailed overview of their importance." },
-        "earlyLife": { "type": "string", "description": "Childhood and family background." },
-        "education": { "type": "string", "description": "Academic achievements and schools/colleges." },
-        "earlyCareer": { "type": "string", "description": "First job and early career successes/failures." },
-        "career": { "type": "string", "description": "Main accomplishments, progression, and milestones." },
-        "personalLife": { "type": "string", "description": "Marriage, family, hobbies, and public values." },
-        "challenges": { "type": "string", "description": "Failures, health issues, controversies, and obstacles." },
-        "awards": { "type": "string", "description": "Honors, awards, and medals." },
-        "legacy": { "type": "string", "description": "Influence on future generations and societies." },
-        "deathDate": { "type": "string", "description": "Date of death if applicable." },
-        "deathPlace": { "type": "string", "description": "Place of death if applicable." },
-        "deathCause": { "type": "string", "description": "Cause of death if applicable." },
-        "interestingFacts": { "type": "string", "description": "Lesser known interesting facts or quotes." },
-        "timeline": { "type": "string", "description": "Timeline of key historical events." },
-        "references": { "type": "string", "description": "References to books, official websites, etc." },
-        "category": { "type": "string", "description": "The primary category (e.g. Scientists, Entrepreneurs)." },
-        "tags": { "type": "string", "description": "Comma-separated list of search/filter tags." },
-        "dateAdded": { "type": "string", "description": "The date when this entry was created." },
-        "lastUpdated": { "type": "string", "description": "The date when this entry was last revised." }
+        "book": { "type": "string", "description": "Name of the Hadith collection (e.g. Sahih Bukhari, Sahih Muslim)." },
+        "bookNumber": { "type": "string", "description": "Book or volume number within the collection." },
+        "hadithNumber": { "type": "string", "description": "Hadith number within the collection." },
+        "chapterName": { "type": "string", "description": "Name of the chapter or topic." },
+        "arabicText": { "type": "string", "description": "Original Arabic text with vocalization." },
+        "englishTranslation": { "type": "string", "description": "English translation of the Hadith." },
+        "urduTranslation": { "type": "string", "description": "Urdu translation of the Hadith." },
+        "narrator": { "type": "string", "description": "Primary narrator (e.g. Abu Hurairah RA)." },
+        "grade": { "type": "string", "description": "Authenticity grade (Sahih, Hasan, Da'if)." },
+        "category": { "type": "string", "description": "Primary thematic category (e.g. Faith, Prayer, Character)." },
+        "tags": { "type": "string", "description": "Comma-separated tags." },
+        "uploaderName": { "type": "string", "description": "Name or handle of the contributor." },
+        "uploaderUid": { "type": "string", "description": "User UID of contributor." },
+        "createdAt": { "type": "string", "description": "ISO timestamp when submitted." }
       },
-      "required": ["fullName", "biographyTitle", "category"]
+      "required": ["book", "hadithNumber", "arabicText", "englishTranslation"]
     },
-    "Bookmark": {
-      "title": "Bookmark",
-      "description": "A user bookmark referencing a biography.",
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User saved favorite Hadees.",
       "type": "object",
       "properties": {
-        "biographyId": { "type": "string", "description": "ID of the bookmarked biography." },
-        "fullName": { "type": "string", "description": "Name of the biography subject." },
-        "portraitImage": { "type": "string", "description": "Thumbnail of the subject." },
-        "occupation": { "type": "string", "description": "Occupation." },
-        "nationality": { "type": "string", "description": "Nationality." },
-        "createdAt": { "type": "string", "description": "When it was bookmarked." }
+        "hadeesId": { "type": "string", "description": "Referenced Hadees ID." },
+        "book": { "type": "string", "description": "Book name." },
+        "hadithNumber": { "type": "string", "description": "Hadith number." },
+        "englishExcerpt": { "type": "string", "description": "Short excerpt." },
+        "createdAt": { "type": "string", "description": "Saved date." }
       },
-      "required": ["biographyId", "fullName"]
+      "required": ["hadeesId", "book", "hadithNumber"]
     }
   },
   "firestore": {
-    "/biographies/{biographyId}": {
-      "schema": "Biography",
-      "description": "Collection of biographies."
+    "/hadees/{hadeesId}": {
+      "schema": "Hadees",
+      "description": "Collection of all published and user-uploaded Hadiths."
     },
-    "/users/{userId}/bookmarks/{bookmarkId}": {
-      "schema": "Bookmark",
-      "description": "User specific biography bookmarks."
+    "/users/{userId}/favorites/{favoriteId}": {
+      "schema": "Favorite",
+      "description": "User specific favorited Hadiths."
     }
   }
 }

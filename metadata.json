@@ -1,6 +1,6 @@
 {
-  "name": "The Grand Archive",
-  "description": "A luxurious digital biography library preserving the lives of extraordinary people who shaped history.",
+  "name": "Sunan Life - Islamic Hadees Portal",
+  "description": "Learn, Live, Share. Read authentic Hadees from major collections (Sahih Bukhari, Sahih Muslim, etc.) and submit/upload Hadees.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

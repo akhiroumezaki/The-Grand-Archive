@@ -5,6 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './', // Support relative asset paths for out-of-the-box GitHub Pages and subdirectory hosting
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

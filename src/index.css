@@ -1,120 +1,78 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-gold-light: var(--gold-light);
-  --color-gold: var(--gold);
-  --color-gold-dark: var(--gold-dark);
-  --color-walnut: var(--walnut);
-  --color-mahogany: var(--mahogany);
-  --color-ivory: var(--ivory);
-  --color-charcoal: var(--charcoal);
-  --color-charcoal-light: var(--charcoal-light);
-  --color-parchment: var(--parchment);
-  --color-leather: var(--leather);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Georgia", "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-emerald-deep: #081B15;
+  --color-emerald-card: #0D2820;
+  --color-emerald-hover: #12352B;
+  --color-gold-accent: #D4AF37;
+  --color-gold-muted: #C5A059;
+  --color-parchment: #FAF6EE;
+  --color-parchment-border: #E8DFCE;
+  --color-parchment-hover: #F3ECE0;
+
+  --font-arabic: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Cinzel", Georgia, serif;
 }
 
 :root {
-  --gold-light: #FAF2D5;
-  --gold: #A37F1A;
-  --gold-dark: #7D5F10;
-  --walnut: #4A3321;
-  --mahogany: #6B4423;
-  --ivory: #FCFAF6;
-  --charcoal: #1A120B;
-  --charcoal-light: #4A3E3D;
-  --parchment: #FCFAF5;
-  --leather: #F5EFE4;
+  --bg-main: #081B15;
+  --card-parchment: #FAF6EE;
+  --text-primary: #1A2823;
+  --gold-glow: rgba(212, 175, 55, 0.25);
 }
 
-.dark {
-  --gold-light: #F4E8C1;
-  --gold: #C9A227;
-  --gold-dark: #A5801B;
-  --walnut: #3B2A1E;
-  --mahogany: #5A3A22;
-  --ivory: #F8F5EF;
-  --charcoal: #1a1a1a;
-  --charcoal-light: #2c2c2c;
-  --parchment: #2c2c2c;
-  --leather: #1a1a1a;
-}
-
-/* Custom Scrollbar and high-fidelity aesthetics */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-leather);
+  background: #061510;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
-  border-radius: 4px;
+  background: #C5A059;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold-light);
+  background: #D4AF37;
 }
 
-/* Smooth scrolling */
+/* Hide scrollbar for clean horizontal scrolling */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Arabic typography support */
+.font-arabic {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 2.2;
+}
+
+.font-urdu {
+  font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 2;
+}
+
+/* Smooth transitions */
 html {
   scroll-behavior: smooth;
+  background-color: #081B15;
 }
 
-/* Classic vintage paper texture styling */
-.paper-texture {
-  background-color: var(--color-parchment);
-  background-image: 
-    radial-gradient(var(--color-gold) 0.5px, transparent 0.5px);
-  background-size: 30px 30px;
-  opacity: 0.08;
-}
-
-/* Sophisticated Dark elegant dots backing */
-.sophisticated-dots-bg {
-  background-image: radial-gradient(var(--color-gold) 0.5px, transparent 0.5px);
-  background-size: 30px 30px;
-}
-
-/* Vintage ornamental borders */
-.ornament-border {
-  position: relative;
-  border: 1px solid rgba(201, 162, 39, 0.3);
-}
-
-.ornament-border::before,
-.ornament-border::after {
-  content: "♦";
-  color: #C9A227;
-  position: absolute;
-  font-size: 10px;
-}
-
-.ornament-border::before {
-  top: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.ornament-border::after {
-  bottom: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* Print simulation styles */
-@media print {
-  body {
-    background: white !important;
-    color: black !important;
-  }
-  .no-print {
-    display: none !important;
-  }
+/* Custom Islamic pattern background overlays */
+.islamic-bg-pattern {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
